@@ -15,12 +15,12 @@ def order_festival_alerts(alerts: list[tuple[int, str]]) -> list[str]:
     """
     heap = alerts.copy()
     heapq.heapify(heap)
-    
+
     result = []
     while heap:
         priority, title = heapq.heappop(heap)
         result.append(title)
-    
+
     return result
 
 
@@ -32,12 +32,12 @@ def order_festival_alerts_stable(alerts: list[tuple[int, str]]) -> list[str]:
     heap = []
     for index, (priority, title) in enumerate(alerts):
         heapq.heappush(heap, (priority, index, title))
-    
+
     result = []
     while heap:
         priority, index, title = heapq.heappop(heap)
         result.append(title)
-    
+
     return result
 
 
@@ -49,16 +49,17 @@ def top_k_festival_alerts(alerts: list[tuple[int, str]], k: int) -> list[str]:
     """
     if k <= 0:
         return []
-    
-    heap = alerts.copy()
-    heapq.heapify(heap)
-    
+
+    heap = []
+    for index, (priority, title) in enumerate(alerts):
+        heapq.heappush(heap, (priority, index, title))
+
     result = []
     count = min(k, len(heap))
     for _ in range(count):
-        priority, title = heapq.heappop(heap)
+        priority, index, title = heapq.heappop(heap)
         result.append(title)
-    
+
     return result
 
 
@@ -70,9 +71,9 @@ def peek_next_festival_alert(alerts: list[tuple[int, str]]) -> str | None:
     """
     if not alerts:
         return None
-    
+
     heap = alerts.copy()
     heapq.heapify(heap)
-    
+
     priority, title = heap[0]
     return title
